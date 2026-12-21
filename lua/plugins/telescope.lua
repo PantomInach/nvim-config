@@ -3,7 +3,6 @@ return {
     dependencies = {
         { 'nvim-lua/plenary.nvim' },
         { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
-        { 'rafi/telescope-thesaurus.nvim' },
     },
     config = function()
         require("telescope").setup({
@@ -62,7 +61,5 @@ return {
         { 'gr',         function() require("telescope.builtin").lsp_references() end, }, -- Does not override default binding
         { "<leader>lR", function() require("telescope.builtin").lsp_references() end, },
         { "<leader>lD", function() require("telescope.builtin").diagnostics() end, },
-        -- thesaurus
-        { "<leader>lt", "<cmd>Telescope thesaurus lookup<CR>" }
     }
 }

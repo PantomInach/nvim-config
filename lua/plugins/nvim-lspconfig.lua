@@ -91,6 +91,17 @@ return {
                     return diagnostic_message[diagnostic.severity]
                 end,
             },
+            jump = {
+                wrap = false,
+                on_jump = function(_, bufnr)
+                    vim.diagnostic.open_float {
+                        bufnr = bufnr,
+                        scope = 'cursor',
+                        focus = false,
+                    }
+                end,
+            }
+
         }
         local capabilities = require('blink.cmp').get_lsp_capabilities()
 
@@ -188,8 +199,8 @@ return {
         { "gd",         function() vim.lsp.buf.definition() end, },
         { "K",          function() vim.lsp.buf.hover({ border = "single" }) end, },
         { "<leader>ld", function() vim.diagnostic.open_float() end, },
-        { "<leader>lh", function() vim.diagnostic.goto_prev() end, },
-        { "<leader>ll", function() vim.diagnostic.goto_next() end, },
+        { "<leader>lh", function() vim.diagnostic.jump({ count = -1 }) end, },
+        { "<leader>ll", function() vim.diagnostic.jump({ count = 1 }) end, },
         { "<leader>la", function() vim.lsp.buf.code_action() end, },
         { "<leader>lr", function() vim.lsp.buf.rename() end, },
         { "<leader>ls", function() vim.lsp.buf.signature_help() end, },
